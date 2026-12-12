@@ -1,13 +1,9 @@
-DevisFlash IA V2
+DevisFlash IA V6 FINAL VERIFIE
 
-Contenu :
-- index.html : interface
-- styles.css : design mobile
-- app.js : appels à /api/analyze + interactions
-- netlify/functions/analyze.mjs : analyse IA côté serveur
-
-Important :
-- L'IA ne fixe aucun prix.
-- L'artisan doit vérifier la réponse et les informations techniques.
-- Cette V2 utilise Netlify AI Gateway. Elle nécessite un plan Netlify compatible avec AI Gateway et des crédits disponibles.
-- Le projet doit être déployé avec le dossier netlify/functions conservé dans son arborescence.
+Moteur commun : Dossier Preuve, statuts Confirmé/À vérifier/Manquant/Décision artisan, Mode Contradiction, Moteur d'impact, chaîne de confiance, devis PRO, TVA, PDF navigateur, suivi et relances.
+Packs : Électricité, Plomberie, Menuiserie/agencement, Couverture/toiture.
+Électricité : Schéma Flash + Chemin Flash.
+Plomberie : Parcours Flash.
+Menuiserie : Cote Flash.
+Couverture : Dossier Photo.
+La fonction IA reçoit le métier sélectionné et qualifie la demande sans inventer prix, diagnostic, conformité, dimensionnement ou cheminement réel.
