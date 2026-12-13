@@ -1,0 +1,6 @@
+1. Envoyer df-multibrand-loader.js et df-multibrand-connector.js a la racine GitHub, a cote de df-multibrand-data.js.
+2. Dans index.html, ajouter juste avant </body> :
+   <script src="df-multibrand-loader.js"></script>
+3. Commit.
+
+Le connecteur intercepte uniquement le mode Reference exacte. Si une reference exacte existe dans DF_MULTI_BRAND_DATA, elle est affichee. Sinon le moteur actuel reste actif.
