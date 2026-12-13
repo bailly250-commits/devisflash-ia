@@ -60,5 +60,12 @@
  const dfBuildQuoteOriginal=buildQuote;
  buildQuote=function(){dfBuildQuoteOriginal();const approved=document.querySelector('.decision-log')?.textContent.match(/Validé par l.artisan\s*:\s*(\d+)\s*prises/i)?.[1];if(approved){const d=[...document.querySelectorAll('#quoteItems .desc')].find(x=>/prise/i.test(x.value||''));if(d)d.value=d.value.replace(/\b4\b/,approved)}calc()};
 
+
+ // Persist propagated socket quantity across navigation and quote rebuilds.
+ function dfSyncApprovedSockets(){const qty=sessionStorage.getItem('dfApprovedSockets');if(!qty)return;const desc=[...document.querySelectorAll('#quoteItems .desc')].find(x=>/prise/i.test(x.value||''));if(desc)desc.value=desc.value.replace(/\b4\b/,qty)}
+ document.querySelectorAll('[data-show="quote"]').forEach(b=>b.addEventListener('click',()=>setTimeout(dfSyncApprovedSockets,0)));
+ const dfBuildPersist=buildQuote;buildQuote=function(){dfBuildPersist();dfSyncApprovedSockets();calc()};
+ dfSyncApprovedSockets();
+
  buildQuote();calc();
 })();
