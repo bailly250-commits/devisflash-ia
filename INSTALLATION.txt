@@ -1,0 +1,15 @@
+DEVISFLASH - ACCES RAPIDE V1
+
+Injection simple : remplacer uniquement security-catalog.js a la racine du site par celui de ce paquet.
+Ne pas toucher a index.html, app.js ou styles.css.
+
+Ajouts :
+- Besoin client
+- Marque / gamme
+- Reference exacte
+- Resultats catalogue local
+- Accessoires associes
+- Tout accepter
+- Ajouter au devis
+
+Important : la recherche "Reference exacte" ne trouve que les references/modeles effectivement presents dans le catalogue local. Une reference inconnue n'est jamais substituee au hasard.
