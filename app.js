@@ -67,5 +67,10 @@
  const dfBuildPersist=buildQuote;buildQuote=function(){dfBuildPersist();dfSyncApprovedSockets();calc()};
  dfSyncApprovedSockets();
 
+
+ const tutorial=document.querySelector('#tutorialPanel'),openTutorial=document.querySelector('#openTutorial'),closeTutorial=document.querySelector('#closeTutorial'),startTutorial=document.querySelector('#startTutorial');
+ function setTutorial(open){tutorial.hidden=!open;openTutorial.setAttribute('aria-expanded',String(open));if(open)tutorial.scrollIntoView({behavior:'smooth',block:'start'})}
+ openTutorial.addEventListener('click',()=>setTutorial(true));closeTutorial.addEventListener('click',()=>setTutorial(false));startTutorial.addEventListener('click',()=>{setTutorial(false);document.querySelector('#tradeSelect').focus()});
+
  buildQuote();calc();
 })();
