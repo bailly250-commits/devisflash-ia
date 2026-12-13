@@ -72,5 +72,10 @@
  function setTutorial(open){tutorial.hidden=!open;openTutorial.setAttribute('aria-expanded',String(open));if(open)tutorial.scrollIntoView({behavior:'smooth',block:'start'})}
  openTutorial.addEventListener('click',()=>setTutorial(true));closeTutorial.addEventListener('click',()=>setTutorial(false));startTutorial.addEventListener('click',()=>{setTutorial(false);document.querySelector('#tradeSelect').focus()});
 
+
+ const feedbackPanel=document.querySelector('#feedbackPanel'),feedbackButton=document.querySelector('#openFeedback'),feedbackForm=document.querySelector('#feedbackForm');
+ feedbackButton.addEventListener('click',()=>{feedbackPanel.hidden=false;feedbackPanel.scrollIntoView({behavior:'smooth',block:'start'})});
+ feedbackForm.addEventListener('submit',e=>{e.preventDefault();const gain=feedbackForm.querySelector('input[name="gain"]:checked')?.value||'',rating=feedbackForm.querySelector('input[name="rating"]:checked')?.value||'',real=feedbackForm.querySelector('input[name="realUse"]:checked')?.value||'';if(!gain||!rating||!real){document.querySelector('#feedbackStatus').textContent='Merci de répondre aux questions obligatoires.';return}const lines=['Retour bêta DevisFlash','Métier : '+document.querySelector('#feedbackTrade').value,'Gain de temps : '+gain,'Note : '+rating+'/5','Utilisation réelle : '+real,'Blocage : '+(document.querySelector('#feedbackBlock').value||'Aucun signalé'),'Manque : '+(document.querySelector('#feedbackMissing').value||'Non précisé'),'Problème : '+(document.querySelector('#feedbackBug').value||'Aucun signalé')];navigator.clipboard?.writeText(lines.join('\n')).then(()=>document.querySelector('#feedbackStatus').textContent='Retour copié. Vous pouvez le coller dans votre message à l’équipe DevisFlash.').catch(()=>document.querySelector('#feedbackStatus').textContent='Retour préparé. Copiez vos réponses pour les transmettre à l’équipe DevisFlash.')});
+
  buildQuote();calc();
 })();
