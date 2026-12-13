@@ -45,10 +45,13 @@
  tradeSelect.addEventListener('change',renderTrade);renderTrade();
 
 
- window.dfImpactChoice=null;
- window.dfChooseImpact=function(choice){window.dfImpactChoice=choice;document.querySelectorAll('.choice-row button').forEach(b=>b.classList.toggle('selected',b.dataset.choice===choice));const log=document.querySelector('.decision-log');if(log)log.textContent=choice==='verify'?'Statut : À vérifier':'Décision proposée : '+choice+' prises — non propagée';const st=document.querySelector('#impactStatus');if(st)st.textContent='Modification en attente. Consultez les impacts avant application.';window.dfToggleImpact()};
- window.dfToggleImpact=function(){const ck=document.querySelector('#impactApprove'),btn=document.querySelector('#applyImpact');const enabled=!!(ck&&ck.checked&&window.dfImpactChoice&&window.dfImpactChoice!=='verify');if(btn){btn.disabled=!enabled;btn.style.opacity=enabled?'1':'.55';btn.style.pointerEvents=enabled?'auto':'none'}};
- window.dfApplyImpact=function(){const qty=window.dfImpactChoice,btn=document.querySelector('#applyImpact');if(!qty||qty==='verify'||btn.disabled)return;const st=document.querySelector('#impactStatus');if(st)st.textContent='Propagation validée par l’artisan : '+qty+' prises. Les prix restent à renseigner.';const log=document.querySelector('.decision-log');if(log)log.textContent='Validé par l’artisan : '+qty+' prises';document.querySelectorAll('.scheme-node').forEach(n=>{if(n.textContent.includes('Circuit prises')){const sm=n.querySelector('small');if(sm)sm.textContent='Confirmé : '+qty+' prises'}});const desc=[...document.querySelectorAll('#quoteItems .desc')].find(x=>/prise/i.test(x.value||''));if(desc)desc.value=desc.value.replace(/\b4\b/,qty);document.querySelector('#impactApprove').checked=false;window.dfToggleImpact()};
+ // Native decision form module.
+ const nativeDecision={value:null};
+ function nativeImpactSync(){const checked=document.querySelector('input[name="impactDecision"]:checked'),approve=document.querySelector('#impactApprove'),button=document.querySelector('#applyImpact');nativeDecision.value=checked?.value||null;const enabled=!!(nativeDecision.value&&nativeDecision.value!=='verify'&&approve?.checked);if(button){button.disabled=!enabled;button.classList.toggle('ready',enabled)}const log=document.querySelector('.decision-log');if(log&&nativeDecision.value)log.textContent=nativeDecision.value==='verify'?'Statut : À vérifier':'Décision proposée : '+nativeDecision.value+' prises — non propagée'}
+ document.querySelector('#impactChoice')?.addEventListener('change',nativeImpactSync);
+ document.querySelector('#impactApprove')?.addEventListener('change',nativeImpactSync);
+ document.querySelector('#applyImpact')?.addEventListener('click',()=>{const qty=nativeDecision.value;if(!qty||qty==='verify')return;const st=document.querySelector('#impactStatus');if(st)st.textContent='Propagation validée par l’artisan : '+qty+' prises. Les prix restent à renseigner.';const log=document.querySelector('.decision-log');if(log)log.textContent='Validé par l’artisan : '+qty+' prises';document.querySelectorAll('.scheme-node').forEach(n=>{if(n.textContent.includes('Circuit prises')){const sm=n.querySelector('small');if(sm)sm.textContent='Confirmé : '+qty+' prises'}});const desc=[...document.querySelectorAll('#quoteItems .desc')].find(x=>/prise/i.test(x.value||''));if(desc)desc.value=desc.value.replace(/\b4\b/,qty);document.querySelector('#impactApprove').checked=false;nativeImpactSync()});
+ nativeImpactSync();
 
  buildQuote();calc();
 })();
