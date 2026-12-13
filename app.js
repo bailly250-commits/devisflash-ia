@@ -53,5 +53,12 @@
  document.querySelector('#applyImpact')?.addEventListener('click',()=>{const qty=nativeDecision.value;if(!qty||qty==='verify')return;const st=document.querySelector('#impactStatus');if(st)st.textContent='Propagation validée par l’artisan : '+qty+' prises. Les prix restent à renseigner.';const log=document.querySelector('.decision-log');if(log)log.textContent='Validé par l’artisan : '+qty+' prises';document.querySelectorAll('.scheme-node').forEach(n=>{if(n.textContent.includes('Circuit prises')){const sm=n.querySelector('small');if(sm)sm.textContent='Confirmé : '+qty+' prises'}});const desc=[...document.querySelectorAll('#quoteItems .desc')].find(x=>/prise/i.test(x.value||''));if(desc)desc.value=desc.value.replace(/\b4\b/,qty);document.querySelector('#impactApprove').checked=false;nativeImpactSync()});
  nativeImpactSync();
 
+
+ // Devis reliability: recalc from every visible price input and preserve approved 6-prises label.
+ document.addEventListener('input',e=>{if(e.target.matches('#quoteItems .price'))calc()});
+ document.addEventListener('change',e=>{if(e.target.matches('#quoteItems .price,#vatRate'))calc()});
+ const dfBuildQuoteOriginal=buildQuote;
+ buildQuote=function(){dfBuildQuoteOriginal();const approved=document.querySelector('.decision-log')?.textContent.match(/Validé par l.artisan\s*:\s*(\d+)\s*prises/i)?.[1];if(approved){const d=[...document.querySelectorAll('#quoteItems .desc')].find(x=>/prise/i.test(x.value||''));if(d)d.value=d.value.replace(/\b4\b/,approved)}calc()};
+
  buildQuote();calc();
 })();
