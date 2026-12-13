@@ -6,7 +6,11 @@
   <meta name="theme-color" content="#facc15">
   <title>DevisFlash IA</title>
   <link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<script src="/pwa-register.js" defer></script>
 </head>
+
 <body>
 <div class="app">
   <header><div class="brand"><div class="logo">⚡</div><div><b>DevisFlash IA</b><small id="brandSubtitle">Assistant chantier multi-métiers</small></div></div><div class="avatar">DF</div></header>
